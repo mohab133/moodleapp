@@ -1,6 +1,20 @@
 :host {
+    display: block;
+
+    ion-item-divider {
+        --background: transparent;
+        --padding-start: 0;
+        --inner-padding-end: 0;
+
+        h2 {
+            color: #18312f;
+            font-size: 18px;
+            font-weight: 800;
+        }
+    }
+
     ion-row.addon-block-timeline-filter {
-        margin: 8px;
+        margin: 10px 8px 6px;
         padding: 0;
 
         ion-col {

@@ -9,8 +9,19 @@ h4 {
 }
 
 .addon-block-timeline-activity {
+    --background: #ffffff;
+    --border-color: #e5ecea;
+    --padding-start: 14px;
+    --inner-padding-end: 14px;
+    margin: 6px 8px;
+    border: 1px solid #e5ecea;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(24, 49, 47, 0.04);
+
     ion-badge {
         @include margin-horizontal(0.25rem, 0.5rem);
+        border-radius: 8px;
+        font-size: 10px;
     }
 
     small {
@@ -37,6 +48,17 @@ h4 {
         }
     }
 
+    .item-heading {
+        color: #18312f;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .addon-block-timeline-activity-name > p:not(.item-heading) {
+        color: #6c7b79;
+        font-size: 11px;
+    }
+
     ion-ripple-effect {
         z-index: 1;
     }
@@ -44,6 +66,7 @@ h4 {
 
 .addon-block-timeline-activity-time {
     flex-grow: 0;
+    color: #087f6a;
 }
 
 .addon-block-timeline-activity-name {

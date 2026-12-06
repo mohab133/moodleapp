@@ -1,8 +1,24 @@
 @use "src/theme/globals" as *;
 
 :host {
+    display: block;
+    padding-bottom: 6px;
+
+    ion-item-divider {
+        --background: transparent;
+        --padding-start: 0;
+        --inner-padding-end: 0;
+        min-height: 42px;
+
+        h2 {
+            color: #18312f;
+            font-size: 18px;
+            font-weight: 800;
+        }
+    }
+
     ion-row.addon-block-myoverview-filter {
-        margin: 8px;
+        margin: 10px 8px 6px;
         padding: 0;
 
         ion-col {
@@ -28,6 +44,30 @@
         ion-searchbar {
             padding: 0;
             --height: 40px;
+        }
+    }
+
+    .core-course-list {
+        ion-col {
+            padding: 5px !important;
+        }
+
+        ::ng-deep ion-card.core-course-list-card {
+            --border-radius: 18px;
+            margin: 5px 0;
+            border: 1px solid #e5ecea;
+            box-shadow: 0 4px 14px rgba(24, 49, 47, 0.05);
+            overflow: hidden;
+
+            .core-course-shortname {
+                color: #087f6a;
+                font-weight: 700;
+            }
+
+            .core-course-progress {
+                --progress-background: #e3f3ef;
+                --progress-bar-background: #087f6a;
+            }
         }
     }
 
