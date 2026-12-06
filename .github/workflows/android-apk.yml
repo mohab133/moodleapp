@@ -36,10 +36,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install the Android SDK packages the app needs
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
 
       - name: Install the npm dependencies
         run: npm ci --no-audit --no-fund
