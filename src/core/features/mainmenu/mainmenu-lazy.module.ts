@@ -16,7 +16,12 @@ import { Injector, NgModule } from '@angular/core';
 import { ROUTES, Routes } from '@angular/router';
 
 import { resolveMainMenuRoutes } from './mainmenu-routing.module';
-import { MAIN_MENU_HOME_PAGE_NAME, MAIN_MENU_MORE_PAGE_NAME } from './constants';
+import {
+    MAIN_MENU_ACCOUNT_PAGE_NAME,
+    MAIN_MENU_HOME_PAGE_NAME,
+    MAIN_MENU_MORE_PAGE_NAME,
+    MAIN_MENU_TASKS_PAGE_NAME,
+} from './constants';
 
 /**
  * Build module routes.
@@ -39,6 +44,14 @@ function buildRoutes(injector: Injector): Routes {
                 {
                     path: MAIN_MENU_MORE_PAGE_NAME,
                     loadChildren: () => import('./mainmenu-more-lazy.module'),
+                },
+                {
+                    path: MAIN_MENU_TASKS_PAGE_NAME,
+                    loadChildren: () => import('./mainmenu-tasks-lazy.module'),
+                },
+                {
+                    path: MAIN_MENU_ACCOUNT_PAGE_NAME,
+                    loadChildren: () => import('./mainmenu-account-lazy.module'),
                 },
                 ...mainMenuRoutes.children,
             ],

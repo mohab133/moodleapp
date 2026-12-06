@@ -1,0 +1,74 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-title>
+            <h1>{{ 'core.mainmenu.tasks' | translate }}</h1>
+        </ion-title>
+        <ion-buttons slot="end">
+            <core-main-menu-notifications-button />
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+        <ion-refresher-content pullingText="{{ 'core.pulltorefresh' | translate }}" />
+    </ion-refresher>
+    <core-loading [hideUntil]="loaded" placeholderType="column" placeholderHeight="64px">
+        @if (hasError) {
+            <core-empty-box icon="fas-triangle-exclamation" [message]="'core.mainmenu.errorloadingtasks' | translate" />
+        } @else {
+            <ion-list class="core-mainmenu-tasks-section">
+                <ion-item lines="none" class="core-mainmenu-tasks-heading">
+                    <ion-label>
+                        <h2>{{ 'core.mainmenu.upcomingassignments' | translate }}</h2>
+                    </ion-label>
+                </ion-item>
+                @if (assignments.length === 0) {
+                    <ion-item lines="none">
+                        <ion-label class="ion-text-wrap">
+                            <p>{{ 'core.mainmenu.noassignments' | translate }}</p>
+                        </ion-label>
+                    </ion-item>
+                }
+                @for (task of assignments; track task.id) {
+                    <ion-item button [detail]="true" class="core-mainmenu-task" (click)="openTask(task)">
+                        <ion-icon name="fas-file-pen" slot="start" aria-hidden="true" />
+                        <ion-label class="ion-text-wrap">
+                            <p class="item-heading">{{ task.name }}</p>
+                            <p>{{ task.formattedTime }}</p>
+                            @if (task.courseName) {
+                                <p class="core-mainmenu-task-course">{{ task.courseName }}</p>
+                            }
+                        </ion-label>
+                    </ion-item>
+                }
+            </ion-list>
+
+            <ion-list class="core-mainmenu-tasks-section">
+                <ion-item lines="none" class="core-mainmenu-tasks-heading">
+                    <ion-label>
+                        <h2>{{ 'core.mainmenu.upcomingquizzes' | translate }}</h2>
+                    </ion-label>
+                </ion-item>
+                @if (quizzes.length === 0) {
+                    <ion-item lines="none">
+                        <ion-label class="ion-text-wrap">
+                            <p>{{ 'core.mainmenu.noquizzes' | translate }}</p>
+                        </ion-label>
+                    </ion-item>
+                }
+                @for (task of quizzes; track task.id) {
+                    <ion-item button [detail]="true" class="core-mainmenu-task" (click)="openTask(task)">
+                        <ion-icon name="fas-circle-question" slot="start" aria-hidden="true" />
+                        <ion-label class="ion-text-wrap">
+                            <p class="item-heading">{{ task.name }}</p>
+                            <p>{{ task.formattedTime }}</p>
+                            @if (task.courseName) {
+                                <p class="core-mainmenu-task-course">{{ task.courseName }}</p>
+                            }
+                        </ion-label>
+                    </ion-item>
+                }
+            </ion-list>
+        }
+    </core-loading>
+</ion-content>

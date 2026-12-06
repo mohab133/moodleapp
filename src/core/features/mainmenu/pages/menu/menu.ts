@@ -41,6 +41,7 @@ import { CoreContentLinksHelper } from '@features/contentlinks/services/contentl
 import {
     MAIN_MENU_MORE_PAGE_NAME,
     MAIN_MENU_HANDLER_BADGE_UPDATED_EVENT,
+    MAIN_MENU_SHOW_MORE_TAB,
     MAIN_MENU_VISIBILITY_UPDATED_EVENT,
     CoreMainMenuPlacement,
 } from '@features/mainmenu/constants';
@@ -83,6 +84,7 @@ export default class CoreMainMenuPage implements OnInit, OnDestroy {
     readonly loaded = signal(false);
     showTabs = false;
     morePageName = MAIN_MENU_MORE_PAGE_NAME;
+    showMoreTab = MAIN_MENU_SHOW_MORE_TAB;
     selectedTab?: string;
     moreBadge = '';
     moreBadgeA11yText = '';

@@ -28,7 +28,8 @@
             </ion-tab-button>
         }
 
-        <ion-tab-button (keydown)="tabAction.keyDown(morePageName, $event)" (keyup)="tabAction.keyUp(morePageName, $event)"
+        @if (showMoreTab) {
+            <ion-tab-button (keydown)="tabAction.keyDown(morePageName, $event)" (keyup)="tabAction.keyUp(morePageName, $event)"
             [hidden]="!loaded()" [tab]="morePageName" layout="label-hide" [tabindex]="selectedTab === morePageName ? 0 : -1"
             [attr.aria-controls]="morePageName">
             <ion-icon class="core-tab-icon" name="ellipsis-horizontal" aria-hidden="true" />
@@ -42,7 +43,8 @@
                     </span>
                 }
             }
-        </ion-tab-button>
+            </ion-tab-button>
+        }
     </ion-tab-bar>
 </ion-tabs>
 <div class="core-network-message" [hidden]="!showTabs">

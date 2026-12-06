@@ -20,6 +20,8 @@ import { AppRoutingModule } from '@/app/app-routing.module';
 
 import { CoreMainMenuDelegate } from './services/mainmenu-delegate';
 import { CoreMainMenuHomeHandler } from './services/handlers/mainmenu';
+import { CoreMainMenuTasksHandler } from './services/handlers/tasks';
+import { CoreMainMenuAccountHandler } from './services/handlers/account';
 
 /**
  * Get main menu services.
@@ -86,6 +88,8 @@ const appRoutes: Routes = [
     providers: [
         provideAppInitializer(() => {
             CoreMainMenuDelegate.registerHandler(CoreMainMenuHomeHandler.instance);
+            CoreMainMenuDelegate.registerHandler(CoreMainMenuTasksHandler.instance);
+            CoreMainMenuDelegate.registerHandler(CoreMainMenuAccountHandler.instance);
         }),
     ],
 })

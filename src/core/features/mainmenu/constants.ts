@@ -31,3 +31,39 @@ export enum CoreMainMenuPlacement {
     SIDE = 'side',
     BOTTOM = 'bottom',
 }
+
+/**
+ * Menoufia student UI: page name of the Tasks tab.
+ */
+export const MAIN_MENU_TASKS_PAGE_NAME = 'tasks';
+
+/**
+ * Menoufia student UI: page name of the Account tab.
+ */
+export const MAIN_MENU_ACCOUNT_PAGE_NAME = 'account';
+
+/**
+ * Menoufia student UI: maximum number of items displayed in the main menu.
+ */
+export const MAIN_MENU_MAX_ITEMS = 4;
+
+/**
+ * Menoufia student UI: whether the "More" tab is displayed in the main menu. The More page is reachable from the
+ * Account tab, so the bottom bar only shows Home, Courses, Tasks and Account.
+ */
+export const MAIN_MENU_SHOW_MORE_TAB = false;
+
+/**
+ * Menoufia student UI: component name of the Tasks main menu handler.
+ */
+export const CORE_MAIN_MENU_TASKS_COMPONENT_NAME = 'CoreMainMenuTasks';
+
+/**
+ * Menoufia student UI: component name of the Account main menu handler.
+ */
+export const CORE_MAIN_MENU_ACCOUNT_COMPONENT_NAME = 'CoreMainMenuAccount';
+
+/**
+ * Menoufia student UI: number of days ahead used to calculate upcoming tasks.
+ */
+export const MAIN_MENU_TASKS_DAYS_AHEAD = 60;

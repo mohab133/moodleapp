@@ -1,5 +1,19 @@
 {
     "home": "Home",
     "logout": "Log out",
-    "switchaccount": "Switch account"
+    "switchaccount": "Switch account",
+    "addaccount": "Add account",
+    "tasks": "Tasks",
+    "account": "Account",
+    "mycourses": "My courses",
+    "upcomingassignments": "Upcoming assignments",
+    "upcomingquizzes": "Upcoming quizzes and exams",
+    "recentnotifications": "Recent notifications",
+    "seeall": "See all",
+    "noassignments": "No upcoming assignments",
+    "noquizzes": "No upcoming quizzes or exams",
+    "nonotifications": "No notifications",
+    "sitenews": "Site news",
+    "moreoptions": "More options",
+    "errorloadingtasks": "Couldn't load your tasks. Pull down to try again."
 }

@@ -1,0 +1,16 @@
+core-main-menu-notifications-button {
+
+    .core-main-menu-notifications-button {
+        position: relative;
+    }
+
+    .core-main-menu-notifications-badge {
+        position: absolute;
+        top: 2px;
+        inset-inline-end: 2px;
+        font-size: 0.65rem;
+        padding: 2px 5px;
+        border-radius: 10px;
+    }
+
+}

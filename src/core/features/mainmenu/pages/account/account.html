@@ -1,0 +1,113 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-title>
+            <h1>{{ 'core.mainmenu.account' | translate }}</h1>
+        </ion-title>
+        <ion-buttons slot="end">
+            <core-main-menu-notifications-button />
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+        <ion-refresher-content pullingText="{{ 'core.pulltorefresh' | translate }}" />
+    </ion-refresher>
+    <core-loading [hideUntil]="handlersLoaded" placeholderType="column" placeholderHeight="56px">
+        <ion-list>
+            <ion-item button [detail]="true" class="ion-text-wrap core-mainmenu-account-profile" (click)="openUserProfile()">
+                <core-user-avatar [user]="user" [linkProfile]="false" slot="start" />
+                <ion-label>
+                    <p class="item-heading">{{ user?.fullname }}</p>
+                    <p>{{ siteName }}</p>
+                </ion-label>
+            </ion-item>
+        </ion-list>
+
+        <ion-list>
+            @for (handler of handlers; track handler.name) {
+                <ng-container *ngTemplateOutlet="menuHandler; context: { handler }" />
+            }
+
+            @for (handler of accountHandlers; track handler.name) {
+                <ng-container *ngTemplateOutlet="menuHandler; context: { handler }" />
+            }
+
+            <ion-item button [detail]="true" (click)="openPreferences()"
+                [attr.aria-label]="'core.settings.preferences' | translate" class="core-mainmenu-account-preferences">
+                <ion-icon name="fas-wrench" slot="start" aria-hidden="true" />
+                <ion-label class="ion-text-wrap">
+                    <p class="item-heading">{{ 'core.settings.preferences' | translate }}</p>
+                </ion-label>
+            </ion-item>
+
+            @if (displayContactSupport) {
+                <ion-item button [detail]="true" (click)="contactSupport()"
+                    [attr.aria-label]="'core.user.support' | translate" class="core-mainmenu-account-support">
+                    <ion-icon name="fas-envelope" slot="start" aria-hidden="true" />
+                    <ion-label class="ion-text-wrap">
+                        <p class="item-heading">{{ 'core.user.support' | translate }}</p>
+                    </ion-label>
+                </ion-item>
+            }
+
+            <ion-item button [detail]="true" (click)="openMoreOptions()"
+                [attr.aria-label]="'core.mainmenu.moreoptions' | translate" class="core-mainmenu-account-more">
+                <ion-icon name="fas-ellipsis" slot="start" aria-hidden="true" />
+                <ion-label class="ion-text-wrap">
+                    <p class="item-heading">{{ 'core.mainmenu.moreoptions' | translate }}</p>
+                </ion-label>
+            </ion-item>
+        </ion-list>
+    </core-loading>
+</ion-content>
+<ion-footer>
+    @if (displaySwitchAccount) {
+        <ion-item button lines="full" (click)="switchAccounts($event)" [detail]="true" class="ion-text-wrap">
+            <ion-icon name="fas-right-left" slot="start" aria-hidden="true" />
+            <ion-label>
+                <p class="item-heading">{{ 'core.mainmenu.switchaccount' | translate }}</p>
+            </ion-label>
+        </ion-item>
+        <ion-item button lines="full" (click)="addAccount()" [detail]="true" class="ion-text-wrap">
+            <ion-icon name="fas-plus" slot="start" aria-hidden="true" />
+            <ion-label>
+                <p class="item-heading">{{ 'core.mainmenu.addaccount' | translate }}</p>
+            </ion-label>
+        </ion-item>
+    }
+    <div class="ion-padding">
+        <ion-button (click)="logout()" expand="block" color="danger" class="ion-text-wrap"
+            [ariaLabel]="'core.mainmenu.logout' | translate">
+            @if (!removeAccountOnLogout) {
+                <ion-icon name="fas-right-from-bracket" slot="start" aria-hidden="true" />
+                {{ 'core.mainmenu.logout' | translate }}
+            } @else {
+                <ion-icon name="fas-trash" slot="start" aria-hidden="true" />
+                {{ 'core.login.removeaccount' | translate }}
+            }
+        </ion-button>
+    </div>
+</ion-footer>
+
+<ng-template #menuHandler let-handlerUntyped="handler">
+    @let handler = castHandlerType(handlerUntyped);
+
+    @if ('component' in handler) {
+        <core-dynamic-component [component]="handler.component" [data]="handler.componentData" />
+    } @else {
+        <ion-item button (click)="handlerClicked($event, handler)" [class]="['ion-text-wrap', handler.class]"
+            [hidden]="handler.hidden" [attr.aria-label]="handler.title | translate" [detail]="true">
+            @if (handler.icon) {
+                <ion-icon [name]="handler.icon" slot="start" aria-hidden="true" />
+            }
+            <ion-label>
+                <p class="item-heading">{{ handler.title | translate }}</p>
+            </ion-label>
+            @if (handler.showBadge) {
+                <ion-badge slot="end" [hidden]="handler.loading || !handler.badge" aria-hidden="true">
+                    {{ handler.badge }}
+                </ion-badge>
+            }
+        </ion-item>
+    }
+</ng-template>

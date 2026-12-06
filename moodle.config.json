@@ -91,7 +91,7 @@
     "multisitesdisplay": "",
     "sitefindersettings": {},
     "onlyallowlistedsites": false,
-    "forcedefaultlanguage": false,
+    "forcedefaultlanguage": true,
     "privacypolicy": "https://moodle.net/moodle-app-privacy/",
     "notificoncolor": "#f98012",
     "enableanalytics": false,
@@ -136,5 +136,19 @@
     },
     "clearIABSessionWhenAutoLogin": "android",
     "collapsibleItemsExpanded": false,
-    "checkUserAge": true
+    "checkUserAge": true,
+    "overrideMainMenuButtons": [
+        {
+            "handler": "CoreCoursesMyCourses",
+            "priority": 950
+        },
+        {
+            "handler": "CoreMainMenuTasks",
+            "priority": 900
+        },
+        {
+            "handler": "CoreMainMenuAccount",
+            "priority": 850
+        }
+    ]
 }

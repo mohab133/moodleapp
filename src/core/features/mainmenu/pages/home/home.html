@@ -1,23 +1,141 @@
 <ion-header>
     <ion-toolbar>
-        <ion-buttons slot="start">
-            <ion-back-button [text]="'core.back' | translate" />
-        </ion-buttons>
         <ion-title>
             <h1 [core-page-title]="'core.mainmenu.home' | translate">
                 <core-site-logo logoType="top" />
             </h1>
         </ion-title>
         <ion-buttons slot="end">
+            <core-main-menu-notifications-button />
             <core-user-menu-button />
         </ion-buttons>
     </ion-toolbar>
 </ion-header>
-<core-loading [hideUntil]="loaded">
-    @if (tabs.length === 0) {
-        <core-empty-box icon="fas-house" [message]="'core.courses.nocourses' | translate" />
-    }
-</core-loading>
-@if (tabs.length > 0) {
-    <core-tabs-outlet [hideUntil]="loaded" [tabs]="tabs" (ionChange)="tabSelected()" />
-}
+<ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+        <ion-refresher-content pullingText="{{ 'core.pulltorefresh' | translate }}" />
+    </ion-refresher>
+    <core-loading [hideUntil]="loaded" placeholderType="column" placeholderHeight="80px">
+        <section class="core-mainmenu-home-section">
+            <div class="core-mainmenu-home-section-header">
+                <h2>{{ 'core.mainmenu.mycourses' | translate }}</h2>
+                <ion-button fill="clear" size="small" (click)="seeAllCourses()">
+                    {{ 'core.mainmenu.seeall' | translate }}
+                </ion-button>
+            </div>
+            @if (courses.length === 0) {
+                <core-empty-box icon="fas-graduation-cap" [message]="'core.courses.nocourses' | translate" />
+            }
+            <div class="core-mainmenu-home-courses">
+                @for (course of courses; track course.id) {
+                    <ion-card button class="core-mainmenu-home-course" (click)="openCourse(course)">
+                        <ion-card-header>
+                            <ion-card-subtitle>{{ course.shortname }}</ion-card-subtitle>
+                            <ion-card-title>{{ course.fullname }}</ion-card-title>
+                        </ion-card-header>
+                    </ion-card>
+                }
+            </div>
+        </section>
+
+        <section class="core-mainmenu-home-section">
+            <div class="core-mainmenu-home-section-header">
+                <h2>{{ 'core.mainmenu.upcomingassignments' | translate }}</h2>
+                <ion-button fill="clear" size="small" (click)="seeAllTasks()">
+                    {{ 'core.mainmenu.seeall' | translate }}
+                </ion-button>
+            </div>
+            <ion-list lines="full" class="core-mainmenu-home-list">
+                @if (assignments.length === 0) {
+                    <ion-item lines="none">
+                        <ion-label class="ion-text-wrap">
+                            <p>{{ 'core.mainmenu.noassignments' | translate }}</p>
+                        </ion-label>
+                    </ion-item>
+                }
+                @for (task of assignments; track task.id) {
+                    <ion-item button [detail]="true" (click)="openTask(task)">
+                        <ion-icon name="fas-file-pen" slot="start" aria-hidden="true" />
+                        <ion-label class="ion-text-wrap">
+                            <p class="item-heading">{{ task.name }}</p>
+                            <p>{{ task.formattedTime }}</p>
+                            @if (task.courseName) {
+                                <p class="core-mainmenu-home-course-name">{{ task.courseName }}</p>
+                            }
+                        </ion-label>
+                    </ion-item>
+                }
+            </ion-list>
+        </section>
+
+        <section class="core-mainmenu-home-section">
+            <div class="core-mainmenu-home-section-header">
+                <h2>{{ 'core.mainmenu.upcomingquizzes' | translate }}</h2>
+                <ion-button fill="clear" size="small" (click)="seeAllTasks()">
+                    {{ 'core.mainmenu.seeall' | translate }}
+                </ion-button>
+            </div>
+            <ion-list lines="full" class="core-mainmenu-home-list">
+                @if (quizzes.length === 0) {
+                    <ion-item lines="none">
+                        <ion-label class="ion-text-wrap">
+                            <p>{{ 'core.mainmenu.noquizzes' | translate }}</p>
+                        </ion-label>
+                    </ion-item>
+                }
+                @for (task of quizzes; track task.id) {
+                    <ion-item button [detail]="true" (click)="openTask(task)">
+                        <ion-icon name="fas-circle-question" slot="start" aria-hidden="true" />
+                        <ion-label class="ion-text-wrap">
+                            <p class="item-heading">{{ task.name }}</p>
+                            <p>{{ task.formattedTime }}</p>
+                            @if (task.courseName) {
+                                <p class="core-mainmenu-home-course-name">{{ task.courseName }}</p>
+                            }
+                        </ion-label>
+                    </ion-item>
+                }
+            </ion-list>
+        </section>
+
+        <section class="core-mainmenu-home-section">
+            <div class="core-mainmenu-home-section-header">
+                <h2>{{ 'core.mainmenu.recentnotifications' | translate }}</h2>
+                <ion-button fill="clear" size="small" (click)="seeAllNotifications()">
+                    {{ 'core.mainmenu.seeall' | translate }}
+                </ion-button>
+            </div>
+            <ion-list lines="full" class="core-mainmenu-home-list">
+                @if (notifications.length === 0) {
+                    <ion-item lines="none">
+                        <ion-label class="ion-text-wrap">
+                            <p>{{ 'core.mainmenu.nonotifications' | translate }}</p>
+                        </ion-label>
+                    </ion-item>
+                }
+                @for (notification of notifications; track notification.id) {
+                    <ion-item button [detail]="true" (click)="seeAllNotifications()">
+                        <ion-icon name="fas-bell" slot="start" aria-hidden="true" />
+                        <ion-label class="ion-text-wrap">
+                            <p class="item-heading">{{ notification.mobiletext }}</p>
+                        </ion-label>
+                        @if (!notification.read) {
+                            <ion-badge slot="end" aria-hidden="true">•</ion-badge>
+                        }
+                    </ion-item>
+                }
+            </ion-list>
+        </section>
+
+        @if (siteHomePage) {
+            <ion-list lines="full" class="core-mainmenu-home-section">
+                <ion-item button [detail]="true" (click)="openSiteHome()">
+                    <ion-icon name="fas-bullhorn" slot="start" aria-hidden="true" />
+                    <ion-label class="ion-text-wrap">
+                        <p class="item-heading">{{ 'core.mainmenu.sitenews' | translate }}</p>
+                    </ion-label>
+                </ion-item>
+            </ion-list>
+        }
+    </core-loading>
+</ion-content>

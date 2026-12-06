@@ -1,0 +1,7 @@
+<ion-button fill="clear" (click)="open()" [attr.aria-label]="'addon.notifications.notifications' | translate"
+    class="core-main-menu-notifications-button">
+    <ion-icon slot="icon-only" name="fas-bell" aria-hidden="true" />
+    @if (unread > 0) {
+        <ion-badge class="core-main-menu-notifications-badge" aria-hidden="true">{{ unread }}</ion-badge>
+    }
+</ion-button>

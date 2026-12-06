@@ -22,6 +22,7 @@ import {
     CoreMainMenuPlacement,
     MAIN_MENU_HANDLER_BADGE_UPDATED_EVENT,
     MAIN_MENU_ITEM_MIN_WIDTH,
+    MAIN_MENU_MAX_ITEMS,
     MAIN_MENU_MORE_PAGE_NAME,
     MAIN_MENU_NUM_MAIN_HANDLERS,
     MAIN_MENU_VISIBILITY_UPDATED_EVENT,
@@ -114,7 +115,10 @@ export class CoreMainMenuProvider {
             }
 
             // Set a mínimum elements to show and skip more button.
-            return numElements > 1 ? numElements - 1 : 1;
+            const numItems = numElements > 1 ? numElements - 1 : 1;
+
+            // Menoufia student UI: the bottom bar only shows Home, Courses, Tasks and Account.
+            return Math.min(numItems, MAIN_MENU_MAX_ITEMS);
         }
 
         return MAIN_MENU_NUM_MAIN_HANDLERS;
