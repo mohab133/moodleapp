@@ -50,6 +50,15 @@ ion-tab-bar {
     height: var(--menutabbar-size);
 }
 
+ion-tabs.placement-bottom ion-tab-bar {
+    --background: #ffffff;
+    --color: #84918f;
+    --color-selected: #087f6a;
+    border-top: 1px solid #e5ecea;
+    box-shadow: 0 -8px 24px rgba(24, 49, 47, 0.06);
+    padding: 6px 8px calc(6px + var(--ion-safe-area-bottom, 0px));
+}
+
 core-user-menu-button {
     align-items: center;
     display: flex;
@@ -118,14 +127,25 @@ ion-tabs {
         ion-tab-button {
             border-top: 4px solid transparent;
             border-bottom: 4px solid transparent;
+            border-radius: 15px;
+            margin: 0 2px;
+            --color: #84918f;
+            --color-selected: #087f6a;
 
             &.tab-selected {
-                border-top-color: var(--core-bottom-tabs-border-color-active);
+                border-top-color: transparent;
+                background: #e3f3ef;
             }
 
             ion-icon.core-tab-icon {
                 margin-bottom: var(--network-margin-bottom);
                 transition: margin 500ms ease-in-out, transform 300ms ease-in-out;
+            }
+
+            ion-label {
+                margin-top: 2px;
+                font-size: 11px;
+                font-weight: 700;
             }
 
             ion-icon.core-tab-badge,

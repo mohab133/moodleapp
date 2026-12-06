@@ -39,6 +39,7 @@ import { ActivatedRoute } from '@angular/router';
 @Component({
     selector: 'page-core-courses-dashboard',
     templateUrl: 'dashboard.html',
+    styleUrl: 'dashboard.scss',
     imports: [
         CoreSharedModule,
         CoreBlockComponent,

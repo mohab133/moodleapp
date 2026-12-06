@@ -11,8 +11,31 @@
     </ion-refresher>
 
     <core-loading [hideUntil]="loaded" placeholderType="column" placeholderHeight="96px">
+        <section class="menoufia-dashboard-hero" aria-labelledby="menoufia-dashboard-title">
+            <div class="menoufia-dashboard-hero__copy">
+                <span class="menoufia-dashboard-hero__eyebrow">منصة جامعة المنوفية</span>
+                <h2 id="menoufia-dashboard-title">خليك عارف يومك الدراسي</h2>
+                <p>المواد والمهام والتحديثات المهمة في مكان واحد.</p>
+            </div>
+            <div class="menoufia-dashboard-hero__mark" aria-hidden="true">
+                <ion-icon name="school-outline" />
+            </div>
+        </section>
+
+        @if (searchEnabled) {
+            <button class="menoufia-dashboard-search" type="button" (click)="openSearch()">
+                <ion-icon name="search-outline" aria-hidden="true" />
+                <span>{{ 'core.courses.searchcourses' | translate }}</span>
+                <ion-icon name="arrow-back-outline" aria-hidden="true" />
+            </button>
+        }
+
         @if (hasMainBlocks) {
-            <ion-list class="list-item-limited-width">
+            <div class="menoufia-dashboard-section-heading">
+                <h3>أهم ما تحتاجه اليوم</h3>
+                <span>يتم التحديث تلقائيًا</span>
+            </div>
+            <ion-list class="list-item-limited-width menoufia-dashboard-blocks">
                 @for (block of blocks(); track block.instanceid) {
                     @if (block.visible) {
                         <core-block [block]="block" contextLevel="user" [instanceId]="userId" />
@@ -26,7 +49,9 @@
         }
 
         @if (!hasMainBlocks) {
-            <core-empty-box icon="fas-cubes" [message]="'core.course.nocontentavailable' | translate" />
+            <div class="menoufia-dashboard-empty">
+                <core-empty-box icon="fas-cubes" [message]="'core.course.nocontentavailable' | translate" />
+            </div>
         }
     </core-loading>
 </ion-content>
